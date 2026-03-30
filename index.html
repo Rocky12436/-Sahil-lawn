@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahil Lawn — Premium Wedding Venue, Amravati</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold2:#E8D5A3;--gold3:#F7EDD0;
+  --maroon:#3D0A18;--maroon2:#5C1428;--maroon3:#7A2040;
+  --cream:#FBF6EC;--cream2:#F2E8D4;--cream3:#E8D9BC;
+  --dark:#1A0608;--text:#3A1520;--muted:#8A6040;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Raleway',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ─── CURSOR ─── */
+*{cursor:none!important}
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:difference}
+#cur{width:8px;height:8px;background:var(--gold);transform:translate(-50%,-50%)}
+#cur2{width:32px;height:32px;border:1px solid var(--gold);transform:translate(-50%,-50%);opacity:.5;transition:transform .4s ease,opacity .3s}
+
+/* ─── NOISE OVERLAY ─── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 56px;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(61,10,24,.94);
+  backdrop-filter:blur(20px);
+  padding:14px 56px;
+  border-bottom:1px solid rgba(201,168,76,.18);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-svg-wrap{width:44px;height:44px;flex-shrink:0}
+.nav-brand{
+  font-family:var(--font-display);
+  font-size:20px;font-weight:500;letter-spacing:.04em;
+  color:var(--gold3);line-height:1.1;
+}
+.nav-brand small{display:block;font-size:9px;letter-spacing:.28em;font-family:var(--font-body);color:rgba(232,213,163,.55);font-weight:400;text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(247,237,208,.6);text-decoration:none;font-weight:500;
+  transition:color .25s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{
+  background:transparent;border:1px solid rgba(201,168,76,.5);
+  color:var(--gold2);padding:10px 24px;
+  font-family:var(--font-body);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  transition:all .25s;text-decoration:none;
+}
+.nav-btn:hover{background:var(--gold);color:var(--maroon);border-color:var(--gold)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  padding:120px 24px 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 100%,rgba(92,20,40,.6),transparent),
+    radial-gradient(ellipse 60% 50% at 50% 40%,rgba(201,168,76,.06),transparent),
+    radial-gradient(ellipse 40% 30% at 20% 10%,rgba(201,168,76,.04),transparent),
+    radial-gradient(ellipse 40% 30% at 80% 90%,rgba(201,168,76,.04),transparent);
+}
+/* Mandala ornament top */
+.hero-mandala{position:absolute;top:-60px;left:50%;transform:translateX(-50%);opacity:.12;pointer-events:none}
+/* Floating petals */
+.petal{position:absolute;opacity:0;animation:floatPetal 12s ease-in-out infinite}
+.petal:nth-child(1){top:15%;left:8%;animation-delay:0s}
+.petal:nth-child(2){top:25%;right:10%;animation-delay:2s}
+.petal:nth-child(3){top:60%;left:5%;animation-delay:4s}
+.petal:nth-child(4){top:70%;right:8%;animation-delay:6s}
+.petal:nth-child(5){top:40%;left:3%;animation-delay:8s}
+
+.hero-eyebrow{
+  font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:20px;
+  animation:fadeSlideUp .9s ease both;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-h1{
+  font-family:var(--font-display);
+  font-size:clamp(56px,12vw,110px);
+  font-weight:400;line-height:.95;letter-spacing:-.02em;
+  color:#FBF6EC;
+  animation:fadeSlideUp .9s .12s ease both;
+}
+.hero-h1 .italic{font-style:italic;color:var(--gold);font-weight:400}
+.hero-ornament-line{
+  display:flex;align-items:center;gap:16px;margin:28px auto;
+  animation:fadeSlideUp .9s .24s ease both;
+  justify-content:center;
+}
+.orn-line{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn-diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.hero-sub{
+  font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(251,246,236,.4);font-weight:300;
+  animation:fadeSlideUp .9s .32s ease both;margin-bottom:10px;
+}
+.hero-tagline{
+  font-family:var(--font-display);
+  font-size:clamp(15px,2.2vw,21px);font-style:italic;font-weight:400;
+  color:rgba(232,213,163,.65);max-width:520px;line-height:1.7;
+  animation:fadeSlideUp .9s .42s ease both;margin-bottom:48px;
+}
+.hero-btns{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:fadeSlideUp .9s .54s ease both;
+}
+.btn-gold{
+  background:var(--gold);color:var(--maroon);
+  padding:14px 40px;border:none;font-family:var(--font-body);
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+  transition:all .25s;text-decoration:none;display:inline-block;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.3)}
+.btn-ghost{
+  background:transparent;color:rgba(251,246,236,.8);
+  border:1px solid rgba(251,246,236,.2);
+  padding:14px 40px;font-family:var(--font-body);
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  transition:all .25s;text-decoration:none;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll-ind{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:fadeSlideUp .9s .9s ease both;
+}
+.hero-scroll-ind span{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,168,76,.4)}
+.scroll-track{width:1px;height:48px;background:rgba(201,168,76,.2);position:relative;overflow:hidden}
+.scroll-track::after{
+  content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  animation:scrollDrop 2.2s ease-in-out infinite;
+}
+
+/* ─── STATS ─── */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--maroon);
+}
+.stat{
+  padding:36px 20px;text-align:center;
+  border-right:1px solid rgba(201,168,76,.12);
+  transition:background .25s;
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:rgba(201,168,76,.06)}
+.stat-n{
+  font-family:var(--font-display);
+  font-size:48px;font-weight:400;color:var(--gold);line-height:1;margin-bottom:8px;
+}
+.stat-l{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,237,208,.38);font-weight:500}
+
+/* ─── REVEAL ANIMATION ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ─── SECTION COMMONS ─── */
+.section-tag{
+  font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:14px;
+  display:inline-flex;align-items:center;gap:12px;
+}
+.section-tag::before{content:'✦';font-size:9px}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(34px,5vw,58px);font-weight:400;line-height:1.08;
+  letter-spacing:-.01em;margin-bottom:16px;
+}
+.section-title em{font-style:italic;color:var(--maroon2)}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0}
+.divider .dl{height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}
+.divider .dm{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* ─── ABOUT ─── */
+#about{padding:100px 56px}
+.about-wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-text p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.about-text strong{color:var(--text);font-weight:600}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:10px}
+.img-ph{
+  background:var(--cream2);border:1px solid rgba(201,168,76,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.img-ph::after{content:'';position:absolute;inset:0;background:var(--maroon);opacity:0;transition:opacity .3s}
+.img-ph:hover::after{opacity:.06}
+.img-ph:hover{border-color:var(--gold);transform:scale(1.01)}
+.img-ph.span2{grid-row:span 2}
+.img-ph svg{opacity:.3}
+.img-ph.has-photo{padding:0;gap:0}
+.about-img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ─── AMENITIES ─── */
+#amenities{background:var(--maroon);padding:100px 56px;position:relative;overflow:hidden}
+#amenities::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:400px;height:400px;opacity:.04;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='%23C9A84C' stroke-width='.5'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='%23C9A84C' stroke-width='.5'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='%23C9A84C' stroke-width='.5'/%3E%3Cline x1='100' y1='10' x2='100' y2='190' stroke='%23C9A84C' stroke-width='.3'/%3E%3Cline x1='10' y1='100' x2='190' y2='100' stroke='%23C9A84C' stroke-width='.3'/%3E%3Cline x1='37' y1='37' x2='163' y2='163' stroke='%23C9A84C' stroke-width='.3'/%3E%3Cline x1='163' y1='37' x2='37' y2='163' stroke='%23C9A84C' stroke-width='.3'/%3E%3C/svg%3E") center/cover;
+  pointer-events:none;
+}
+.amen-head{text-align:center;max-width:580px;margin:0 auto 64px}
+.amen-head .section-title{color:var(--cream)}
+.amen-head .section-title em{color:var(--gold2)}
+.amen-head p{font-size:14px;line-height:1.85;color:rgba(251,246,236,.4)}
+.amen-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  max-width:960px;margin:0 auto;
+  border:1px solid rgba(201,168,76,.12);
+}
+.amen-card{
+  padding:40px 32px;
+  border-right:1px solid rgba(201,168,76,.1);
+  border-bottom:1px solid rgba(201,168,76,.1);
+  transition:background .3s;position:relative;overflow:hidden;
+}
+.amen-card:hover{background:rgba(201,168,76,.06)}
+.amen-card::before{
+  content:'';position:absolute;top:0;left:0;width:2px;height:0;
+  background:var(--gold);transition:height .4s ease;
+}
+.amen-card:hover::before{height:100%}
+.amen-card:nth-child(3n){border-right:none}
+.amen-icon{font-size:26px;margin-bottom:18px;display:block;line-height:1}
+.amen-name{
+  font-family:var(--font-display);font-size:19px;font-weight:400;
+  color:var(--cream);margin-bottom:10px;line-height:1.2;
+}
+.amen-desc{font-size:12px;color:rgba(251,246,236,.35);line-height:1.75;letter-spacing:.03em}
+
+/* ─── REELS ─── */
+#reels{padding:100px 56px;background:var(--cream2)}
+.reels-head{max-width:600px;margin-bottom:60px}
+.reels-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:12px;align-items:start;
+}
+.reel-wrap{
+  background:var(--cream);
+  border:1px solid rgba(201,168,76,.2);
+  overflow:hidden;
+  border-radius:4px;
+  transition:border-color .3s,transform .3s;
+  min-height:520px;
+}
+.reel-wrap:hover{border-color:var(--gold);transform:translateY(-4px)}
+.reel-embed{width:100%;height:520px;border:0;display:block;background:#fff}
+
+/* ─── GALLERY ─── */
+#gallery{padding:100px 0;background:var(--dark)}
+.gallery-inner{max-width:1160px;margin:0 auto;padding:0 56px}
+.gallery-head .section-title{color:var(--cream)}
+.gallery-head .section-title em{color:var(--gold)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1fr;
+  grid-template-rows:260px 260px;
+  gap:8px;margin-top:52px;
+}
+.gal-cell{
+  background:rgba(92,20,40,.4);
+  border:1px solid rgba(201,168,76,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:rgba(201,168,76,.4);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  position:relative;overflow:hidden;transition:all .3s;
+}
+.gal-cell:hover{border-color:var(--gold)}
+.gal-cell:hover .gal-ov{opacity:1}
+.gal-cell.has-photo{padding:0;gap:0}
+.gal-img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-ov{
+  position:absolute;inset:0;background:rgba(61,10,24,.65);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.gal-ov-txt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.gal-cell.span2{grid-row:span 2}
+.gal-cell svg{opacity:.25}
+
+/* ─── REVIEWS ─── */
+#reviews{padding:100px 56px;background:var(--cream)}
+.rev-inner{max-width:1160px;margin:0 auto}
+.rev-rating{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--maroon);padding:14px 24px;margin:20px 0 52px;
+}
+.rev-num{font-family:var(--font-display);font-size:32px;font-weight:400;color:var(--gold);line-height:1}
+.rev-right small{font-size:10px;letter-spacing:.12em;color:rgba(247,237,208,.4);display:block;margin-top:2px}
+.stars{color:var(--gold);font-size:15px;letter-spacing:3px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{
+  border:1px solid rgba(201,168,76,.15);padding:36px 30px;
+  background:var(--cream2);position:relative;transition:all .3s;
+}
+.rev-card::before{
+  content:'❝';
+  font-family:var(--font-display);font-size:64px;
+  color:rgba(201,168,76,.1);position:absolute;top:14px;right:20px;line-height:1;
+}
+.rev-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,168,76,.1)}
+.rev-stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:18px}
+.rev-text{
+  font-family:var(--font-display);font-size:16px;font-style:italic;
+  line-height:1.75;color:var(--text);margin-bottom:22px;
+}
+.rev-author{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon2);font-weight:600}
+.rev-date{font-size:11px;color:var(--muted);margin-top:3px;opacity:.6}
+
+/* ─── POLICIES ─── */
+#policies{background:var(--maroon2);padding:72px 56px}
+.pol-inner{max-width:960px;margin:0 auto}
+.pol-title{font-family:var(--font-display);font-size:40px;font-weight:400;color:var(--cream);margin-bottom:44px}
+.pol-title em{color:var(--gold2);font-style:italic}
+.pol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pol-group h4{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,.18)}
+.pol-item{font-size:13px;color:rgba(251,246,236,.55);padding:6px 0;display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.pi-dot{flex-shrink:0;margin-top:1px}
+.pi-y .pi-dot{color:#7CD47F}
+.pi-n .pi-dot{color:#E07070}
+.pi-i .pi-dot{color:var(--gold)}
+
+/* ─── CONTACT ─── */
+#contact{padding:100px 56px;background:var(--cream2)}
+.con-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.con-info-item{display:flex;gap:18px;align-items:flex-start;margin-bottom:28px}
+.con-icon{
+  width:40px;height:40px;background:var(--maroon);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.con-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600}
+.con-val{font-size:14px;color:var(--text);line-height:1.55}
+.form-field{margin-bottom:14px}
+.form-field input,.form-field textarea,.form-field select{
+  width:100%;padding:13px 18px;background:white;
+  border:1px solid rgba(201,168,76,.22);
+  font-family:var(--font-body);font-size:13px;color:var(--text);
+  outline:none;transition:border-color .25s;font-weight:400;
+}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
+.form-field textarea{min-height:110px;resize:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field select{color:var(--muted)}
+
+/* ─── MAP EMBED ─── */
+.map-wrap{
+  width:100%;height:260px;border:1px solid rgba(201,168,76,.2);
+  overflow:hidden;margin-top:28px;filter:grayscale(.3) sepia(.2);
+}
+.map-wrap iframe{width:100%;height:100%;border:none}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark);padding:50px 56px;
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:30px;
+  border-top:1px solid rgba(201,168,76,.1);
+}
+.ft-brand{display:flex;align-items:center;gap:10px}
+.ft-name{font-family:var(--font-display);font-size:22px;color:var(--gold);font-weight:400}
+.ft-links{display:flex;gap:28px;justify-content:center}
+.ft-links a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,168,76,.45);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--gold)}
+.ft-copy{font-size:10px;color:rgba(251,246,236,.2);letter-spacing:.1em;text-align:right}
+
+/* ─── WHATSAPP ─── */
+.wa{
+  position:fixed;bottom:28px;right:28px;z-index:400;
+  width:56px;height:56px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform .2s,box-shadow .2s;
+  animation:fadeSlideUp 1s 1.5s ease both;opacity:0;animation-fill-mode:both;
+}
+.wa:hover{transform:scale(1.1);box-shadow:0 8px 28px rgba(37,211,102,.5)}
+.wa svg{width:28px;height:28px;fill:white}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollDrop{0%{top:-100%}100%{top:200%}}
+@keyframes floatPetal{0%,100%{opacity:0;transform:translateY(0) rotate(0deg)}20%{opacity:.6}80%{opacity:.6}50%{transform:translateY(-30px) rotate(20deg)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .nav-links,.nav-btn{display:none}
+  #about,#amenities,#reels,#gallery .gallery-inner,#reviews,#policies,#contact{padding:60px 20px}
+  .about-wrap,.con-inner{grid-template-columns:1fr;gap:40px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .amen-grid{grid-template-columns:1fr 1fr}
+  .reels-strip{grid-template-columns:1fr 1fr;gap:10px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-cell.span2{grid-row:span 1}
+  .rev-grid,.pol-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;text-align:center}
+  .ft-copy{text-align:center}
+  *{cursor:auto!important}
+  #cur,#cur2{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <!-- LOGO SVG -->
+    <div class="logo-svg-wrap">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <circle cx="22" cy="22" r="20.5" stroke="#C9A84C" stroke-width=".6" opacity=".5"/>
+        <!-- Inner ring -->
+        <circle cx="22" cy="22" r="16" stroke="#C9A84C" stroke-width=".4" opacity=".35"/>
+        <!-- 8 decorative dots on outer ring -->
+        <circle cx="22" cy="2" r="1.2" fill="#C9A84C" opacity=".6"/>
+        <circle cx="22" cy="42" r="1.2" fill="#C9A84C" opacity=".6"/>
+        <circle cx="2" cy="22" r="1.2" fill="#C9A84C" opacity=".6"/>
+        <circle cx="42" cy="22" r="1.2" fill="#C9A84C" opacity=".6"/>
+        <circle cx="7.5" cy="7.5" r=".8" fill="#C9A84C" opacity=".45"/>
+        <circle cx="36.5" cy="7.5" r=".8" fill="#C9A84C" opacity=".45"/>
+        <circle cx="7.5" cy="36.5" r=".8" fill="#C9A84C" opacity=".45"/>
+        <circle cx="36.5" cy="36.5" r=".8" fill="#C9A84C" opacity=".45"/>
+        <!-- SL monogram -->
+        <!-- S -->
+        <path d="M14 15.5 Q14 13.5 16.5 13.5 L20 13.5 Q22 13.5 22 15.5 Q22 17.5 19 18 Q16 18.5 16 20.5 Q16 22.5 18 22.5 L22 22.5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- L -->
+        <path d="M25 13.5 L25 22.5 L30 22.5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Small ornament bottom -->
+        <path d="M19 27 L22 25 L25 27" stroke="#C9A84C" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+        <circle cx="22" cy="29" r="1" fill="#C9A84C" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="nav-brand">Sahil Lawn<small>Amravati, Maharashtra</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#reels">Highlights</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Book a Visit</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <!-- Floating petals -->
+  <svg class="petal" width="20" height="20" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="4" ry="9" fill="#C9A84C" opacity=".4" transform="rotate(20 10 10)"/></svg>
+  <svg class="petal" width="16" height="16" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="3" ry="7" fill="#C9A84C" opacity=".3" transform="rotate(-30 8 8)"/></svg>
+  <svg class="petal" width="14" height="14" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="2.5" ry="6" fill="#C9A84C" opacity=".25" transform="rotate(45 7 7)"/></svg>
+  <svg class="petal" width="18" height="18" viewBox="0 0 18 18"><ellipse cx="9" cy="9" rx="3.5" ry="8" fill="#C9A84C" opacity=".35" transform="rotate(-15 9 9)"/></svg>
+  <svg class="petal" width="12" height="12" viewBox="0 0 12 12"><ellipse cx="6" cy="6" rx="2" ry="5" fill="#C9A84C" opacity=".3" transform="rotate(60 6 6)"/></svg>
+
+  <!-- Big mandala ornament -->
+  <svg class="hero-mandala" width="700" height="700" viewBox="0 0 700 700" fill="none">
+    <circle cx="350" cy="350" r="340" stroke="#C9A84C" stroke-width=".5"/>
+    <circle cx="350" cy="350" r="280" stroke="#C9A84C" stroke-width=".5"/>
+    <circle cx="350" cy="350" r="220" stroke="#C9A84C" stroke-width=".5"/>
+    <circle cx="350" cy="350" r="160" stroke="#C9A84C" stroke-width=".5"/>
+    <line x1="350" y1="10" x2="350" y2="690" stroke="#C9A84C" stroke-width=".3"/>
+    <line x1="10" y1="350" x2="690" y2="350" stroke="#C9A84C" stroke-width=".3"/>
+    <line x1="110" y1="110" x2="590" y2="590" stroke="#C9A84C" stroke-width=".3"/>
+    <line x1="590" y1="110" x2="110" y2="590" stroke="#C9A84C" stroke-width=".3"/>
+    <line x1="350" y1="10" x2="590" y2="590" stroke="#C9A84C" stroke-width=".2" opacity=".5"/>
+    <line x1="350" y1="10" x2="110" y2="590" stroke="#C9A84C" stroke-width=".2" opacity=".5"/>
+  </svg>
+
+  <div class="hero-eyebrow">Wedding Venue · Amravati, Maharashtra</div>
+  <h1 class="hero-h1">Sahil<br><span class="italic">Lawn</span></h1>
+  <div class="hero-ornament-line">
+    <div class="orn-line"></div>
+    <div class="orn-diamond"></div>
+    <div class="orn-line" style="background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(-1)"></div>
+  </div>
+  <p class="hero-sub">Badnera Road · Old Town · Amravati 444701</p>
+  <p class="hero-tagline">Where every celebration becomes a cherished story worth remembering</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">Book a Visit</a>
+    <a href="#reels" class="btn-ghost">Watch Highlights</a>
+  </div>
+  <div class="hero-scroll-ind">
+    <span>Discover</span>
+    <div class="scroll-track"></div>
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<div class="stats">
+  <div class="stat reveal"><div class="stat-n">300+</div><div class="stat-l">Guest Capacity</div></div>
+  <div class="stat reveal reveal-delay-1"><div class="stat-n">100</div><div class="stat-l">Car Parking</div></div>
+  <div class="stat reveal reveal-delay-2"><div class="stat-n">5</div><div class="stat-l">AC Guest Rooms</div></div>
+  <div class="stat reveal reveal-delay-3"><div class="stat-n">24/7</div><div class="stat-l">Power Backup</div></div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-text reveal">
+      <div class="section-tag">About the Venue</div>
+      <h2 class="section-title">Where Every Occasion Finds its <em>Perfect Setting</em></h2>
+      <div class="divider"><div class="dl"></div><div class="dm"></div></div>
+      <p>Step into the world of celebrations at <strong>Sahil Lawn</strong>, a stunning wedding venue on Badnera Road, Amravati. Known for its warm hospitality and modern amenities, this venue effortlessly blends style, space and comfort to give your event the ideal setting it deserves.</p>
+      <p>Hosting everything from <strong>opulent weddings and heartfelt receptions</strong> to refined corporate gatherings, Sahil Lawn creates an atmosphere that adapts beautifully to every occasion. Power backup, professional lighting and top-notch sound systems ensure your event unfolds seamlessly.</p>
+      <p>The in-house catering team serves a variety of cuisines blending local and global flavors — transparent pricing, exceptional quality.</p>
+      <a href="#contact" class="btn-gold" style="margin-top:14px;display:inline-block">Plan Your Event →</a>
+    </div>
+    <div class="about-img-grid reveal reveal-delay-2">
+      <div class="img-ph span2 has-photo">
+        <img class="about-img" src="assets/images/Screenshot 2026-03-31 011231.png" alt="Sahil Lawn decorated event area">
+      </div>
+      <div class="img-ph has-photo">
+        <img class="about-img" src="assets/images/Screenshot 2026-03-31 011248.png" alt="Sahil Lawn wedding setup view">
+      </div>
+      <div class="img-ph has-photo">
+        <img class="about-img" src="assets/images/Screenshot 2026-03-31 011306.png" alt="Sahil Lawn stage and decor details">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AMENITIES ══════════ -->
+<section id="amenities">
+  <div class="amen-head reveal">
+    <div class="section-tag" style="justify-content:center">What We Offer</div>
+    <h2 class="section-title">Every Detail,<br><em>Taken Care Of</em></h2>
+    <p>Everything you need for a seamless, memorable celebration — all under one beautiful roof in Amravati.</p>
+  </div>
+  <div class="amen-grid">
+    <div class="amen-card reveal"><span class="amen-icon">🏛️</span><div class="amen-name">Indoor & Outdoor Spaces</div><div class="amen-desc">Elegant halls and beautifully curated outdoor areas tailored to your celebration theme</div></div>
+    <div class="amen-card reveal reveal-delay-1"><span class="amen-icon">🛏️</span><div class="amen-name">5 AC Guest Rooms</div><div class="amen-desc">Air-conditioned rooms for comfortable stay of families and wedding parties</div></div>
+    <div class="amen-card reveal reveal-delay-2"><span class="amen-icon">🚗</span><div class="amen-name">100-Car Parking</div><div class="amen-desc">Spacious parking so every guest arrives and departs without any hassle</div></div>
+    <div class="amen-card reveal"><span class="amen-icon">💡</span><div class="amen-name">24/7 Power Backup</div><div class="amen-desc">Uninterrupted electricity with professional lighting and premium sound systems</div></div>
+    <div class="amen-card reveal reveal-delay-1"><span class="amen-icon">👰</span><div class="amen-name">Bridal Suite</div><div class="amen-desc">Private bridal room for calm pre-ceremony moments and final touch-ups</div></div>
+    <div class="amen-card reveal reveal-delay-2"><span class="amen-icon">🍽️</span><div class="amen-name">In-House Catering</div><div class="amen-desc">Local and global cuisine blends with transparent, justified per-plate pricing</div></div>
+    <div class="amen-card reveal"><span class="amen-icon">🎵</span><div class="amen-name">Professional DJ Setup</div><div class="amen-desc">Premium DJ system to keep your guests entertained and energy high all night</div></div>
+    <div class="amen-card reveal reveal-delay-1"><span class="amen-icon">♿</span><div class="amen-name">Fully Accessible</div><div class="amen-desc">Wheelchair-accessible car park, entrance, and restroom for all guests</div></div>
+    <div class="amen-card reveal reveal-delay-2"><span class="amen-icon">💳</span><div class="amen-name">Easy Payments</div><div class="amen-desc">Credit cards and NFC payments accepted. Flexible, transparent booking terms.</div></div>
+  </div>
+</section>
+
+<!-- ══════════ INSTAGRAM REELS ══════════ -->
+<section id="reels">
+  <div class="reels-head reveal">
+    <div class="section-tag">Live Highlights</div>
+    <h2 class="section-title">See the <em>Magic</em> Happen</h2>
+    <div class="divider"><div class="dl"></div><div class="dm"></div></div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8;max-width:480px">Real celebrations. Real memories. Watch our latest event highlights from Instagram.</p>
+  </div>
+  <div class="reels-strip">
+
+    <div class="reel-wrap reveal">
+      <iframe class="reel-embed" src="https://www.instagram.com/reel/DUUvem3jAmw/embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <div class="reel-wrap reveal reveal-delay-1">
+      <iframe class="reel-embed" src="https://www.instagram.com/reel/DJepzpLzvJN/embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <div class="reel-wrap reveal reveal-delay-2">
+      <iframe class="reel-embed" src="https://www.instagram.com/reel/DP1SNOjDKfH/embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <div class="reel-wrap reveal reveal-delay-3">
+      <iframe class="reel-embed" src="https://www.instagram.com/reel/DTsrKr3jFx-/embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <div class="reel-wrap reveal reveal-delay-4">
+      <iframe class="reel-embed" src="https://www.instagram.com/reel/DRKh74CEx7g/embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+  </div>
+  <p style="text-align:center;margin-top:32px;font-size:12px;letter-spacing:.14em;color:var(--muted)">
+    ✦ Follow us on Instagram <a href="https://www.instagram.com/" target="_blank" style="color:var(--maroon2);font-weight:600;text-decoration:none">@sahillawn_amravati</a> for more celebrations
+  </p>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-head reveal">
+      <div class="section-tag">Gallery</div>
+      <h2 class="section-title">A Glimpse of the <em>Magic</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-cell span2 reveal has-photo">
+        <img class="gal-img" src="assets/images/Screenshot 2026-03-31 005756.png" alt="Sahil Lawn decorated entry walkway">
+        <div class="gal-ov"><span class="gal-ov-txt">View Photo</span></div>
+      </div>
+      <div class="gal-cell reveal reveal-delay-1 has-photo">
+        <img class="gal-img" src="assets/images/Screenshot 2026-03-31 005819.png" alt="Sahil Lawn wedding stage decoration">
+        <div class="gal-ov"><span class="gal-ov-txt">View</span></div>
+      </div>
+      <div class="gal-cell reveal reveal-delay-2 has-photo">
+        <img class="gal-img" src="assets/images/Screenshot 2026-03-31 005906.png" alt="Sahil Lawn main gate at night">
+        <div class="gal-ov"><span class="gal-ov-txt">View</span></div>
+      </div>
+      <div class="gal-cell reveal has-photo">
+        <img class="gal-img" src="assets/images/Screenshot 2026-03-31 011104.png" alt="Sahil Lawn aerial event setup">
+        <div class="gal-ov"><span class="gal-ov-txt">View</span></div>
+      </div>
+      <div class="gal-cell reveal reveal-delay-1 has-photo">
+        <img class="gal-img" src="assets/images/Screenshot 2026-03-31 011133.png" alt="Sahil Lawn white theme stage view">
+        <div class="gal-ov"><span class="gal-ov-txt">View</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section id="reviews">
+  <div class="rev-inner">
+    <div class="reveal">
+      <div class="section-tag">Guest Reviews</div>
+      <h2 class="section-title">What Families <em>Say About Us</em></h2>
+      <div class="rev-rating">
+        <div class="rev-num">4.8</div>
+        <div class="rev-right">
+          <div class="stars">★★★★★</div>
+          <small>Based on Google Reviews</small>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Sahil Lawn is undoubtedly one of the finest, biggest and well-maintained lawns in Amravati. Truly an amazing and memorable experience."</p>
+        <div class="rev-author">Amar Bhagat</div>
+        <div class="rev-date">Reception — December 2025</div>
+      </div>
+      <div class="rev-card reveal reveal-delay-1">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Best lawn with greenery in Amravati. Service, decoration and cleanliness was the best of all. Highly recommend for aesthetics and space."</p>
+        <div class="rev-author">Akhilesh There</div>
+        <div class="rev-date">Wedding — December 2025</div>
+      </div>
+      <div class="rev-card reveal reveal-delay-2">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"We hosted our reception on 25th December and it was a wonderful experience. One of the finest and most well-maintained lawns in the city."</p>
+        <div class="rev-author">Tejas Kadam</div>
+        <div class="rev-date">Reception — December 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ POLICIES ══════════ -->
+<div id="policies">
+  <div class="pol-inner">
+    <h3 class="pol-title reveal">Venue <em>Policies</em> & Terms</h3>
+    <div class="pol-grid">
+      <div class="pol-group reveal">
+        <h4>Venue Details</h4>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>Lawn & Wedding Venue</div>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>Up to 300 guests</div>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>Time-based rent pricing</div>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>Veg & Non-Veg cuisine</div>
+      </div>
+      <div class="pol-group reveal reveal-delay-1">
+        <h4>What's Allowed</h4>
+        <div class="pol-item pi-y"><span class="pi-dot">✓</span>Outside food allowed</div>
+        <div class="pol-item pi-y"><span class="pi-dot">✓</span>Outside alcohol allowed</div>
+        <div class="pol-item pi-y"><span class="pi-dot">✓</span>Online appointments</div>
+        <div class="pol-item pi-n"><span class="pi-dot">✗</span>Outside decorators not allowed</div>
+        <div class="pol-item pi-n"><span class="pi-dot">✗</span>Outside DJ not allowed</div>
+      </div>
+      <div class="pol-group reveal reveal-delay-2">
+        <h4>Payment Terms</h4>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>50% at booking</div>
+        <div class="pol-item pi-i"><span class="pi-dot">◆</span>50% on event date</div>
+        <div class="pol-item pi-n"><span class="pi-dot">✗</span>Non-refundable cancellation</div>
+        <div class="pol-item pi-y"><span class="pi-dot">✓</span>Credit cards accepted</div>
+        <div class="pol-item pi-y"><span class="pi-dot">✓</span>NFC / mobile payments</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="con-inner">
+    <div class="reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Check <em>Availability</em></h2>
+      <div class="divider"><div class="dl"></div><div class="dm"></div></div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:36px">Ready to plan your dream event? Reach out and our team will get back to you with availability and pricing.</p>
+
+      <div class="con-info-item">
+        <div class="con-icon">📍</div>
+        <div><div class="con-lbl">Address</div><div class="con-val">VP9P+WP5, Badnera Rd, Old Town<br>Badnera, Amravati, Maharashtra 444701</div></div>
+      </div>
+      <div class="con-info-item">
+        <div class="con-icon">📞</div>
+        <div><div class="con-lbl">Phone / WhatsApp</div><div class="con-val">+91 XXXXX XXXXX</div></div>
+      </div>
+      <div class="con-info-item">
+        <div class="con-icon">🕐</div>
+        <div><div class="con-lbl">Open Hours</div><div class="con-val">Monday – Sunday, 10:00 AM – 8:00 PM</div></div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.5!2d77.775!3d20.918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd69e3b05b5af09%3A0xe0df90db2a85c3f7!2sSahil%20Lawn!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="section-tag">Quick Enquiry</div>
+      <div class="form-row">
+        <div class="form-field"><input type="text" placeholder="Your Full Name"></div>
+        <div class="form-field"><input type="tel" placeholder="Phone Number"></div>
+      </div>
+      <div class="form-field"><input type="email" placeholder="Email Address"></div>
+      <div class="form-field">
+        <select>
+          <option value="" disabled selected>Event Type</option>
+          <option>Wedding</option>
+          <option>Reception</option>
+          <option>Engagement</option>
+          <option>Birthday Party</option>
+          <option>Corporate Event</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><input type="date"></div>
+        <div class="form-field"><input type="number" placeholder="No. of Guests" min="50" max="300"></div>
+      </div>
+      <div class="form-field"><textarea placeholder="Tell us about your event — special requirements, themes, etc."></textarea></div>
+      <button class="btn-gold" style="width:100%;border:none;padding:15px;font-size:11px">Send Enquiry →</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center">We'll respond within 24 hours · WhatsApp preferred</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="ft-brand">
+    <svg viewBox="0 0 44 44" fill="none" width="36" height="36">
+      <circle cx="22" cy="22" r="20.5" stroke="#C9A84C" stroke-width=".6" opacity=".5"/>
+      <path d="M14 15.5 Q14 13.5 16.5 13.5 L20 13.5 Q22 13.5 22 15.5 Q22 17.5 19 18 Q16 18.5 16 20.5 Q16 22.5 18 22.5 L22 22.5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M25 13.5 L25 22.5 L30 22.5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <span class="ft-name">Sahil Lawn</span>
+  </div>
+  <div class="ft-links">
+    <a href="#about">About</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#reels">Highlights</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="ft-copy">© 2025 Sahil Lawn, Amravati<br>All rights reserved</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%27m%20interested%20in%20booking%20Sahil%20Lawn." class="wa" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+setInterval(()=>{cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur2.style.left=cx+'px';cur2.style.top=cy+'px'},16);
+
+// Scroll nav
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+</script>
+</body>
+</html>

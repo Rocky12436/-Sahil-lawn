@@ -1,0 +1,6 @@
+# System files
+**/desktop.ini
+
+# OS junk
+.DS_Store
+Thumbs.db
